@@ -1,460 +1,1234 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Sahil Suman - AI/ML Engineer, Python Developer and Data Science enthusiast. Explore my projects, skills and experience.">
+    <meta name="description"
+        content="Sahil Suman - AI/ML Engineer, Python Developer and Computer Science Graduate. Explore my projects, skills and experience.">
+
+    <meta name="author" content="Sahil Suman">
 
     <title>Sahil Suman | AI/ML Engineer</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
-    <link rel="stylesheet" href="style.css">
+    <style>
+
+        /* GENERAL */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --background: #080d16;
+            --surface: #101a2b;
+            --surface-light: #162338;
+            --cyan: #00d9ff;
+            --blue: #3985ff;
+            --white: #ffffff;
+            --muted: #a5b2c5;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--background);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        section {
+            padding: 100px 0;
+            scroll-margin-top: 85px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .section-title span {
+            color: var(--cyan);
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        /* NAVBAR */
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(8, 13, 22, 0.92);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        nav {
+            height: 75px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--cyan);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 120px;
+            background:
+                radial-gradient(circle at 85% 45%,
+                rgba(0, 150, 255, 0.13), transparent 35%);
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1.3fr 0.7fr;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-label {
+            color: var(--cyan);
+            font-size: 13px;
+            letter-spacing: 4px;
+            font-weight: 700;
+            margin-bottom: 25px;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(45px, 6vw, 75px);
+            line-height: 1.15;
+            margin-bottom: 20px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--cyan), var(--blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-role {
+            font-size: 23px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .hero-description {
+            color: var(--muted);
+            max-width: 650px;
+            margin-bottom: 30px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 13px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.3s;
+            border: 1px solid var(--cyan);
+        }
+
+        .btn-primary {
+            background: var(--cyan);
+            color: #06111b;
+        }
+
+        .btn-outline {
+            color: var(--cyan);
+        }
+
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 25px rgba(0,217,255,0.2);
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-frame {
+            width: 330px;
+            height: 420px;
+            border-radius: 25px;
+            overflow: hidden;
+            border: 2px solid var(--cyan);
+            box-shadow: 0 0 45px rgba(0,217,255,0.17);
+            position: relative;
+        }
+
+        .profile-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* ABOUT */
+
+        #about {
+            background: #0b1320;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .about-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .info-card {
+            background: var(--surface);
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .info-card h4 {
+            color: var(--cyan);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .info-card p {
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        /* EDUCATION */
+
+        .education-card {
+            max-width: 750px;
+            margin: auto;
+            padding: 30px;
+            background: var(--surface);
+            border-left: 3px solid var(--cyan);
+            border-radius: 12px;
+        }
+
+        .education-card h3 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .education-card p {
+            color: var(--muted);
+        }
+
+        .education-date {
+            color: var(--cyan) !important;
+            margin-top: 12px;
+        }
+
+        /* SKILLS */
+
+        #skills {
+            background: #0b1320;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            padding: 28px 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.06);
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--cyan);
+        }
+
+        .skill-card h3 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* EXPERIENCE */
+
+        .experience-card {
+            max-width: 800px;
+            margin: 0 auto 25px;
+            padding: 30px;
+            background: var(--surface);
+            border-radius: 12px;
+            border-left: 3px solid var(--cyan);
+        }
+
+        .experience-card h3 {
+            font-size: 21px;
+        }
+
+        .experience-card h4 {
+            color: var(--cyan);
+            font-size: 15px;
+            margin: 5px 0 12px;
+        }
+
+        .experience-card p {
+            color: var(--muted);
+        }
+
+        /* PROJECTS */
+
+        #projects {
+            background: #0b1320;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--surface);
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.07);
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--cyan);
+        }
+
+        .project-number {
+            color: var(--cyan);
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+            margin: 12px 0;
+        }
+
+        .project-card p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-stack span {
+            background: #1c304a;
+            color: var(--cyan);
+            padding: 5px 11px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .project-link {
+            color: var(--cyan);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* CONTACT */
+
+        .contact-box {
+            max-width: 750px;
+            margin: auto;
+            background: var(--surface);
+            padding: 45px;
+            text-align: center;
+            border-radius: 18px;
+            border: 1px solid rgba(0,217,255,0.2);
+        }
+
+        .contact-box h3 {
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+            margin-bottom: 25px;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #060a12;
+            padding: 25px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer span {
+            color: var(--cyan);
+        }
+
+        /* ANIMATIONS */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-description {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-image {
+                margin-top: 30px;
+            }
+
+        }
+
+        @media(max-width: 650px) {
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 75px;
+                left: 0;
+                width: 100%;
+                background: #101a2b;
+                padding: 25px;
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .profile-frame {
+                width: 260px;
+                height: 330px;
+            }
+
+            .hero-role {
+                font-size: 18px;
+            }
+
+            .contact-box {
+                padding: 25px;
+            }
+
+            .section-title {
+                font-size: 29px;
+            }
+
+            section {
+                padding: 75px 0;
+            }
+        }
+
+        @media(prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
-<header class="navbar">
-    <div class="container nav-content">
+    <!-- NAVIGATION -->
 
-        <a href="#home" class="logo">SS<span>.</span></a>
+    <header>
+        <nav class="container">
 
-        <nav id="nav-menu">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#skills">Skills</a>
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
+            <a href="#home" class="logo">SS<span>.</span></a>
+
+            <button class="menu-btn"
+                aria-label="Toggle navigation"
+                aria-expanded="false"
+                id="menuBtn">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
         </nav>
-
-        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation">
-            ☰
-        </button>
-
-    </div>
-</header>
+    </header>
 
 
-<main>
+    <main>
 
-<!-- HERO SECTION -->
-<section id="home" class="hero">
-    <div class="container hero-grid">
+        <!-- HERO SECTION -->
 
-        <div class="hero-content reveal">
+        <section id="home">
 
-            <span class="eyebrow">
-                COMPUTER SCIENCE GRADUATE · INDIA
-            </span>
+            <div class="container hero-content">
 
-            <h1>
-                Hi, I'm <span>Sahil Suman.</span>
-            </h1>
+                <div class="hero-text reveal">
 
-            <h2>
-                AI/ML Engineer |
-                <span class="typing-text">Python Developer</span>
-            </h2>
+                    <p class="hero-label">
+                        COMPUTER SCIENCE GRADUATE • INDIA
+                    </p>
 
-            <p>
-                I build intelligent solutions using Machine Learning,
-                Python and data-driven technologies. Passionate about
-                transforming ideas into practical applications.
-            </p>
+                    <h1>
+                        Hi, I'm <span class="gradient-text">Sahil Suman.</span>
+                    </h1>
 
-            <div class="hero-buttons">
-                <a href="#projects" class="btn primary-btn">
-                    Explore My Work →
-                </a>
+                    <h2 class="hero-role">
+                        AI/ML Engineer
+                        <span class="gradient-text">|</span>
+                        Python Developer
+                    </h2>
 
-                <a href="#contact" class="btn secondary-btn">
-                    Contact Me
-                </a>
-            </div>
+                    <p class="hero-description">
+                        I build intelligent solutions using Machine Learning,
+                        Python and data-driven technologies. Passionate about
+                        transforming ideas into practical applications and
+                        solving real-world problems through technology.
+                    </p>
 
-            <div class="social-links">
-                <a href="https://github.com/Sahil208suman"
-                   target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <div class="hero-buttons">
 
-                <a href="https://www.linkedin.com/in/sahil-suman-b913b92b4/"
-                   target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </div>
+                        <a href="#projects" class="btn btn-primary">
+                            Explore My Work
+                        </a>
 
-        </div>
+                        <a href="#contact" class="btn btn-outline">
+                            Contact Me
+                        </a>
 
-        <div class="hero-image reveal">
-            <div class="image-glow"></div>
+                    </div>
 
-            <img
-                src="sahil-profile.png.webp"
-                alt="Sahil Suman - AI/ML Engineer"
-                class="profile-image"
-            >
-
-            <div class="floating-card card-one">
-                Python
-            </div>
-
-            <div class="floating-card card-two">
-                Machine Learning
-            </div>
-
-            <div class="floating-card card-three">
-                Data Science
-            </div>
-        </div>
-
-    </div>
-</section>
-
-
-<!-- ABOUT SECTION -->
-<section id="about" class="section">
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <span>INTRODUCTION</span>
-            <h2>About <span>Me</span></h2>
-        </div>
-
-        <div class="about-card reveal">
-
-            <h3>Building technology that makes a difference.</h3>
-
-            <p>
-                I'm Sahil Suman, a Computer Science and Engineering
-                graduate from Amity University Patna.
-
-                I am interested in Artificial Intelligence,
-                Machine Learning, Data Science and Python development.
-
-                I enjoy developing practical software solutions,
-                exploring new technologies and solving real-world
-                problems through programming.
-            </p>
-
-            <p>
-                My technical interests include predictive modelling,
-                data analytics, intelligent applications and
-                backend development.
-            </p>
-
-            <div class="about-stats">
-                <div>
-                    <h3>2026</h3>
-                    <p>Graduation Year</p>
                 </div>
 
-                <div>
-                    <h3>AI/ML</h3>
-                    <p>Primary Interest</p>
+
+                <!-- PROFILE IMAGE -->
+
+                <div class="hero-image reveal">
+
+                    <div class="profile-frame">
+
+                        <img
+                            src="sahil-profile.png.webp"
+                            alt="Sahil Suman"
+                            fetchpriority="high">
+
+                    </div>
+
                 </div>
 
-                <div>
-                    <h3>Python</h3>
-                    <p>Core Technology</p>
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+
+        <section id="about">
+
+            <div class="container">
+
+                <h2 class="section-title">
+                    About <span>Me</span>
+                </h2>
+
+                <p class="section-subtitle">
+                    Get to know me and my professional journey.
+                </p>
+
+                <div class="about-content">
+
+                    <div class="about-text reveal">
+
+                        <h3>Building Technology with Purpose</h3>
+
+                        <p>
+                            I am Sahil Suman, a Computer Science and
+                            Engineering graduate from Amity University Patna.
+                        </p>
+
+                        <p>
+                            My interests lie in Artificial Intelligence,
+                            Machine Learning, Data Science and Python
+                            development.
+                        </p>
+
+                        <p>
+                            I enjoy developing projects, exploring
+                            emerging technologies and continuously
+                            improving my technical skills.
+                        </p>
+
+                        <p>
+                            My goal is to contribute to innovative
+                            technology solutions and grow as an
+                            AI/ML Engineer.
+                        </p>
+
+                    </div>
+
+
+                    <div class="about-info reveal">
+
+                        <div class="info-card">
+                            <h4>NAME</h4>
+                            <p>Sahil Suman</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>DEGREE</h4>
+                            <p>B.Tech CSE</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>UNIVERSITY</h4>
+                            <p>Amity University Patna</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>LOCATION</h4>
+                            <p>India</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>CAREER INTEREST</h4>
+                            <p>AI / ML Engineering</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h4>GRADUATION</h4>
+                            <p>2026</p>
+                        </div>
+
+                    </div>
+
                 </div>
+
             </div>
 
-        </div>
-    </div>
-</section>
+        </section>
 
 
-<!-- SKILLS SECTION -->
-<section id="skills" class="section">
-    <div class="container">
+        <!-- EDUCATION -->
 
-        <div class="section-heading reveal">
-            <span>MY EXPERTISE</span>
-            <h2>Technical <span>Skills</span></h2>
-        </div>
+        <section id="education">
 
-        <div class="skills-grid">
+            <div class="container">
 
-            <div class="skill-card reveal">
-                <div class="skill-icon">🐍</div>
-                <h3>Programming</h3>
-                <p>Python, Java, Kotlin, SQL</p>
-            </div>
+                <h2 class="section-title">
+                    My <span>Education</span>
+                </h2>
 
-            <div class="skill-card reveal">
-                <div class="skill-icon">🤖</div>
-                <h3>AI & Machine Learning</h3>
-                <p>Scikit-learn, TensorFlow, Machine Learning, Predictive Modelling</p>
-            </div>
+                <p class="section-subtitle">
+                    Academic background
+                </p>
 
-            <div class="skill-card reveal">
-                <div class="skill-icon">📊</div>
-                <h3>Data Science</h3>
-                <p>Pandas, NumPy, Matplotlib, Seaborn, Data Analysis</p>
-            </div>
+                <div class="education-card reveal">
 
-            <div class="skill-card reveal">
-                <div class="skill-icon">🌐</div>
-                <h3>Web Development</h3>
-                <p>HTML, CSS, JavaScript, Streamlit, MERN Stack</p>
-            </div>
+                    <h3>Bachelor of Technology - Computer Science</h3>
 
-            <div class="skill-card reveal">
-                <div class="skill-icon">🗄️</div>
-                <h3>Database</h3>
-                <p>MongoDB, Firebase, MySQL</p>
-            </div>
-
-            <div class="skill-card reveal">
-                <div class="skill-icon">⚙️</div>
-                <h3>Developer Tools</h3>
-                <p>Git, GitHub, VS Code, Jupyter Notebook</p>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- EXPERIENCE SECTION -->
-<section id="experience" class="section">
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <span>MY JOURNEY</span>
-            <h2>Experience <span>& Learning</span></h2>
-        </div>
-
-        <div class="timeline">
-
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-
-                <div class="timeline-card">
-                    <span class="timeline-label">INTERNSHIP</span>
-
-                    <h3>Data and AI</h3>
-
-                    <h4>SWYNEX Technologies</h4>
+                    <p>Amity University Patna, Bihar</p>
 
                     <p>
-                        Worked on technical problem-solving,
-                        Python-based development, data analytics
-                        and AI-related tasks.
+                        Specialization: Computer Science and Engineering
                     </p>
-                </div>
-            </div>
-
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-
-                <div class="timeline-card">
-                    <span class="timeline-label">EDUCATION</span>
-
-                    <h3>B.Tech - Computer Science & Engineering</h3>
-
-                    <h4>Amity University Patna</h4>
 
                     <p>
-                        Graduated in 2026 with 68.6%.
-                        Developed a foundation in programming,
-                        software engineering and computer science.
+                        Graduation Percentage: 68.6%
                     </p>
+
+                    <p class="education-date">
+                        Graduation Year: 2026
+                    </p>
+
                 </div>
-            </div>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- PROJECTS SECTION -->
-<section id="projects" class="section">
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <span>WHAT I'VE BUILT</span>
-            <h2>Featured <span>Projects</span></h2>
-        </div>
-
-        <div class="projects-grid">
-
-            <article class="project-card reveal">
-                <div class="project-number">01</div>
-
-                <span class="project-category">AI / FINTECH</span>
-
-                <h3>Finova</h3>
-
-                <p>
-                    A personal finance assistant built with Python
-                    and Streamlit to manage transactions,
-                    analyze spending and visualize financial data.
-                </p>
-
-                <div class="project-tags">
-                    <span>Python</span>
-                    <span>Streamlit</span>
-                    <span>Plotly</span>
-                </div>
-
-                <a href="https://github.com/Sahil208suman/Finova"
-                   target="_blank" rel="noopener noreferrer">
-                    View Project →
-                </a>
-            </article>
-
-
-            <article class="project-card reveal">
-                <div class="project-number">02</div>
-
-                <span class="project-category">BACKEND DEVELOPMENT</span>
-
-                <h3>Employee Attendance & Analytics API</h3>
-
-                <p>
-                    A backend API project designed to manage
-                    employee attendance and provide analytics
-                    through structured data.
-                </p>
-
-                <div class="project-tags">
-                    <span>Python</span>
-                    <span>API</span>
-                    <span>Backend</span>
-                </div>
-
-                <a href="https://github.com/Sahil208suman/employee-attendance-analytics-api"
-                   target="_blank" rel="noopener noreferrer">
-                    View Project →
-                </a>
-            </article>
-
-
-            <article class="project-card reveal">
-                <div class="project-number">03</div>
-
-                <span class="project-category">MACHINE LEARNING</span>
-
-                <h3>Financial Fraud Detection</h3>
-
-                <p>
-                    A machine learning project focused on identifying
-                    potentially fraudulent financial transactions
-                    using predictive modelling.
-                </p>
-
-                <div class="project-tags">
-                    <span>Python</span>
-                    <span>Scikit-learn</span>
-                    <span>Machine Learning</span>
-                </div>
-
-                <a href="https://github.com/Sahil208suman"
-                   target="_blank" rel="noopener noreferrer">
-                    View GitHub →
-                </a>
-            </article>
-
-
-            <article class="project-card reveal">
-                <div class="project-number">04</div>
-
-                <span class="project-category">ANDROID DEVELOPMENT</span>
-
-                <h3>AggriConnect</h3>
-
-                <p>
-                    A mobile application designed to connect
-                    farmers directly with consumers and provide
-                    access to agricultural market information.
-                </p>
-
-                <div class="project-tags">
-                    <span>Kotlin</span>
-                    <span>Firebase</span>
-                    <span>API Integration</span>
-                </div>
-
-                <a href="https://github.com/Sahil208suman"
-                   target="_blank" rel="noopener noreferrer">
-                    View GitHub →
-                </a>
-            </article>
-
-        </div>
-    </div>
-</section>
-
-
-<!-- CONTACT SECTION -->
-<section id="contact" class="section contact-section">
-    <div class="container">
-
-        <div class="section-heading reveal">
-            <span>LET'S CONNECT</span>
-            <h2>Get In <span>Touch</span></h2>
-        </div>
-
-        <div class="contact-card reveal">
-
-            <h3>Have an opportunity or project in mind?</h3>
-
-            <p>
-                I'm interested in AI/ML, Data Science,
-                Python development and innovative technology.
-                Let's connect and discuss opportunities.
-            </p>
-
-            <a href="mailto:sumansahil0628@gmail.com"
-               class="btn primary-btn">
-                ✉ Email Me
-            </a>
-
-            <div class="contact-links">
-
-                <a href="mailto:sumansahil0628@gmail.com">
-                    sumansahil0628@gmail.com
-                </a>
-
-                <a href="https://github.com/Sahil208suman"
-                   target="_blank" rel="noopener noreferrer">
-                    GitHub
-                </a>
-
-                <a href="https://www.linkedin.com/in/sahil-suman-b913b92b4/"
-                   target="_blank" rel="noopener noreferrer">
-                    LinkedIn
-                </a>
 
             </div>
 
-        </div>
-    </div>
-</section>
-
-</main>
+        </section>
 
 
-<!-- FOOTER -->
-<footer>
-    <div class="container">
-        <a href="#home" class="logo">SS<span>.</span></a>
+        <!-- SKILLS -->
+
+        <section id="skills">
+
+            <div class="container">
+
+                <h2 class="section-title">
+                    Technical <span>Skills</span>
+                </h2>
+
+                <p class="section-subtitle">
+                    Technologies and tools I work with.
+                </p>
+
+                <div class="skills-grid">
+
+                    <div class="skill-card reveal">
+                        <h3>Python</h3>
+                        <p>Programming</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <h3>Machine Learning</h3>
+                        <p>Predictive Models</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <h3>TensorFlow</h3>
+                        <p>Deep Learning</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <h3>Scikit-learn</h3>
+                        <p>ML Algorithms</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <h3>Pandas</h3>
+                        <p>Data Analysis</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <h3>NumPy</h3>
+                        <p>Numerical Computing</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <h3>Streamlit</h3>
+                        <p>Web Applications</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <h3>Git & GitHub</h3>
+                        <p>Version Control</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <h3>SQL</h3>
+                        <p>Database Management</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <h3>MongoDB</h3>
+                        <p>NoSQL Database</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <h3>Java</h3>
+                        <p>Programming</p>
+                    </div>
+
+                    <div class="skill-card reveal">
+                        <h3>HTML & CSS</h3>
+                        <p>Web Development</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPERIENCE -->
+
+        <section id="experience">
+
+            <div class="container">
+
+                <h2 class="section-title">
+                    My <span>Experience</span>
+                </h2>
+
+                <p class="section-subtitle">
+                    Professional learning and industry exposure.
+                </p>
+
+                <div class="experience-card reveal">
+
+                    <h3>SWYNEX Technologies</h3>
+
+                    <h4>Internship Experience</h4>
+
+                    <p>
+                        Worked on technical problem-solving and
+                        AI-related tasks using Python and data-driven
+                        technologies. Gained practical exposure to
+                        software development and analytical workflows.
+                    </p>
+
+                </div>
+
+                <div class="experience-card reveal">
+
+                    <h3>Iotas Private Limited</h3>
+
+                    <h4>Software Development Experience</h4>
+
+                    <p>
+                        Gained practical exposure to software
+                        development, programming and technical
+                        problem-solving.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS -->
+
+        <section id="projects">
+
+            <div class="container">
+
+                <h2 class="section-title">
+                    Featured <span>Projects</span>
+                </h2>
+
+                <p class="section-subtitle">
+                    Some of my development and machine learning work.
+                </p>
+
+                <div class="projects-grid">
+
+
+                    <!-- PROJECT 1 -->
+
+                    <div class="project-card reveal">
+
+                        <span class="project-number">01 / PROJECT</span>
+
+                        <h3>Finova</h3>
+
+                        <p>
+                            A personal finance assistant built with
+                            Streamlit to manage transactions, analyse
+                            spending patterns and visualize financial data.
+                        </p>
+
+                        <div class="tech-stack">
+                            <span>Python</span>
+                            <span>Streamlit</span>
+                            <span>Plotly</span>
+                            <span>Pandas</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/Sahil208suman/Finova"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View on GitHub →
+                        </a>
+
+                    </div>
+
+
+                    <!-- PROJECT 2 -->
+
+                    <div class="project-card reveal">
+
+                        <span class="project-number">02 / PROJECT</span>
+
+                        <h3>Employee Attendance & Analytics API</h3>
+
+                        <p>
+                            A software project focused on employee
+                            attendance management and analytics
+                            through an API-based system.
+                        </p>
+
+                        <div class="tech-stack">
+                            <span>Python</span>
+                            <span>API</span>
+                            <span>Backend</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/Sahil208suman/employee-attendance-analytics-api"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View on GitHub →
+                        </a>
+
+                    </div>
+
+
+                    <!-- PROJECT 3 -->
+
+                    <div class="project-card reveal">
+
+                        <span class="project-number">03 / PROJECT</span>
+
+                        <h3>SWYNEX AI Problem Design</h3>
+
+                        <p>
+                            An AI-focused problem design project
+                            demonstrating technical analysis,
+                            structured problem-solving and
+                            AI application development.
+                        </p>
+
+                        <div class="tech-stack">
+                            <span>Python</span>
+                            <span>Artificial Intelligence</span>
+                            <span>Problem Solving</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/Sahil208suman/SWYNEX-AI-Problem-Design"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View on GitHub →
+                        </a>
+
+                    </div>
+
+
+                    <!-- PROJECT 4 -->
+
+                    <div class="project-card reveal">
+
+                        <span class="project-number">04 / PROJECT</span>
+
+                        <h3>AggriConnect</h3>
+
+                        <p>
+                            A mobile application designed to connect
+                            farmers directly with consumers and
+                            improve agricultural market accessibility.
+                        </p>
+
+                        <div class="tech-stack">
+                            <span>Android</span>
+                            <span>Kotlin</span>
+                            <span>Firebase</span>
+                            <span>API Integration</span>
+                        </div>
+
+                        <a class="project-link"
+                           href="https://github.com/Sahil208suman"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Explore GitHub →
+                        </a>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT -->
+
+        <section id="contact">
+
+            <div class="container">
+
+                <h2 class="section-title">
+                    Get In <span>Touch</span>
+                </h2>
+
+                <p class="section-subtitle">
+                    Let's connect and discuss opportunities.
+                </p>
+
+                <div class="contact-box reveal">
+
+                    <h3>Let's Work Together</h3>
+
+                    <p>
+                        Interested in AI, Machine Learning,
+                        Data Science or software development?
+                        Feel free to reach out.
+                    </p>
+
+                    <div class="contact-links">
+
+                        <a class="btn btn-primary"
+                           href="mailto:sumansahil10628@gmail.com">
+                            Email Me
+                        </a>
+
+                        <a class="btn btn-outline"
+                           href="https://github.com/Sahil208suman"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            GitHub
+                        </a>
+
+                        <a class="btn btn-outline"
+                           href="https://www.linkedin.com/in/sahil-suman-b913b92b4/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            LinkedIn
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
 
         <p>
             © <span id="year"></span> Sahil Suman.
-            Designed & Built with passion.
+            Designed with <span>♥</span> and built with HTML, CSS & JavaScript.
         </p>
 
-        <a href="#home">Back to Top ↑</a>
-    </div>
-</footer>
+    </footer>
 
 
-<script src="script.js"></script>
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Mobile Navigation
+
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", () => {
+
+            const isOpen = navLinks.classList.toggle("active");
+
+            menuBtn.setAttribute("aria-expanded", isOpen);
+
+            menuBtn.textContent = isOpen ? "✕" : "☰";
+
+        });
+
+
+        // Close mobile menu after clicking a link
+
+        document.querySelectorAll(".nav-links a").forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                navLinks.classList.remove("active");
+
+                menuBtn.setAttribute("aria-expanded", "false");
+
+                menuBtn.textContent = "☰";
+
+            });
+
+        });
+
+
+        // Automatic Copyright Year
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+        // Scroll Reveal Animation
+
+        const observer = new IntersectionObserver((entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("visible");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+
+        document.querySelectorAll(".reveal").forEach(element => {
+
+            observer.observe(element);
+
+        });
+
+    </script>
 
 </body>
 </html>
